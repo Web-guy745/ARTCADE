@@ -65,7 +65,7 @@ export default function ForgotPassword() {
               </svg>
             </div>
             <h1 className="text-xl font-display font-bold mb-2">Check your inbox</h1>
-            <p className="text-gray-600">
+            <p className="text-charcoal/60">
               If an account exists for <strong>{email.trim()}</strong>, we've sent a
               password reset link. Please check your inbox.
             </p>
@@ -76,14 +76,14 @@ export default function ForgotPassword() {
         ) : (
           <>
             <h1 className="text-2xl font-display font-bold mb-2">Forgot your password?</h1>
-            <p className="text-gray-600 mb-8">
+            <p className="text-charcoal/60 mb-8">
               Enter the email address associated with your account and we'll send you
               a secure password reset link.
             </p>
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">
                   Email address
                 </label>
                 <input
@@ -105,7 +105,7 @@ export default function ForgotPassword() {
               </button>
             </form>
 
-            <p className="text-sm text-gray-600 mt-6 text-center">
+            <p className="text-sm text-charcoal/60 mt-6 text-center">
               Remembered your password?{' '}
               <Link to="/login" className="text-burnt font-semibold">Log in</Link>
             </p>

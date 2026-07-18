@@ -32,11 +32,11 @@ export default function Login() {
   return (
     <main className="max-w-md mx-auto px-5 py-16 md:py-24">
       <h1 className="text-3xl font-display font-extrabold mb-2">Welcome back</h1>
-      <p className="text-gray-600 mb-8">Log in to manage your portfolio and commissions.</p>
+      <p className="text-charcoal/60 mb-8">Log in to manage your portfolio and commissions.</p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-1.5">Email</label>
+          <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">Email</label>
           <input
             type="email"
             required
@@ -48,7 +48,7 @@ export default function Login() {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-gray-700 mb-1.5">Password</label>
+          <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">Password</label>
           <input
             type="password"
             required
@@ -74,7 +74,7 @@ export default function Login() {
         </button>
       </form>
 
-      <p className="text-sm text-gray-600 mt-6 text-center">
+      <p className="text-sm text-charcoal/60 mt-6 text-center">
         New to ARTCADE?{' '}
         <Link to="/signup" className="text-burnt font-semibold">Create an account</Link>
       </p>

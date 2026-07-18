@@ -79,14 +79,14 @@ export default function ResetPassword() {
         {status === 'checking' && (
           <div className="text-center py-8">
             <Spinner className="w-6 h-6 text-burnt mx-auto mb-4" />
-            <p className="text-gray-600">Verifying your reset link…</p>
+            <p className="text-charcoal/60">Verifying your reset link…</p>
           </div>
         )}
 
         {status === 'invalid' && (
           <div className="text-center animate-fadeIn">
             <h1 className="text-xl font-display font-bold mb-2">Link expired or invalid</h1>
-            <p className="text-gray-600">
+            <p className="text-charcoal/60">
               This password reset link is no longer valid. Reset links expire after a
               while, so please request a new one.
             </p>
@@ -111,18 +111,18 @@ export default function ResetPassword() {
                 </svg>
               </div>
               <h1 className="text-xl font-display font-bold mb-2">Password updated successfully.</h1>
-              <p className="text-gray-600">Taking you to Log In…</p>
+              <p className="text-charcoal/60">Taking you to Log In…</p>
             </div>
           ) : (
             <>
               <h1 className="text-2xl font-display font-bold mb-2">Set a new password</h1>
-              <p className="text-gray-600 mb-8">
+              <p className="text-charcoal/60 mb-8">
                 Choose a new password for your account.
               </p>
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">
                     New password
                   </label>
                   <div className="relative">
@@ -139,7 +139,7 @@ export default function ResetPassword() {
                     <button
                       type="button"
                       onClick={() => setShowPassword((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 hover:text-charcoal"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-charcoal/50 hover:text-charcoal"
                     >
                       {showPassword ? 'Hide' : 'Show'}
                     </button>
@@ -147,7 +147,7 @@ export default function ResetPassword() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+                  <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">
                     Confirm password
                   </label>
                   <div className="relative">
@@ -163,7 +163,7 @@ export default function ResetPassword() {
                     <button
                       type="button"
                       onClick={() => setShowConfirm((v) => !v)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-gray-500 hover:text-charcoal"
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-charcoal/50 hover:text-charcoal"
                     >
                       {showConfirm ? 'Hide' : 'Show'}
                     </button>

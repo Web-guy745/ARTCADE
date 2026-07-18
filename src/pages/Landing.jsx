@@ -14,7 +14,7 @@ export default function Landing() {
           <h1 className="text-4xl md:text-5xl font-display font-extrabold leading-tight mb-6">
             The On-Chain Home for Creative Talent
           </h1>
-          <p className="text-lg text-gray-700 mb-8 max-w-md">
+          <p className="text-lg text-charcoal/65 mb-8 max-w-md">
             Showcase your portfolio, build your creative reputation, and get hired
             by clients worldwide. ARTCADE combines beautiful portfolios with
             Monad-powered trust.
@@ -32,7 +32,7 @@ export default function Landing() {
         </div>
 
         <div className="card p-8 aspect-square flex items-center justify-center">
-          <p className="text-gray-300 font-display text-sm text-center">
+          <p className="text-charcoal/30 font-display text-sm text-center">
             Portfolio showcase preview
             <br />
             coming in the next build phase
