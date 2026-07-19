@@ -17,8 +17,11 @@ export default function Login() {
     setError('')
     setSubmitting(true)
 
-    const { error } = await signIn({ email, password })
-    setSubmitting(false)
+const { error } = await signIn({ email, password })
+
+
+
+setSubmitting(false)
 
     if (error) {
       setError(error.message)

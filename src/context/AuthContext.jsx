@@ -14,6 +14,7 @@ export function AuthProvider({ children }) {
       setProfile(null)
       return
     }
+
     const { data, error } = await supabase
       .from('profiles')
       .select('*')
@@ -29,42 +30,59 @@ export function AuthProvider({ children }) {
   }
 
   useEffect(() => {
-    // Check for an existing session on first load
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      setSession(session)
-      loadProfile(session?.user?.id)
-      setLoading(false)
-    })
+  async function initialize() {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession()
 
-    // Keep session in sync when it changes (login, logout, token refresh)
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setSession(session)
-      loadProfile(session?.user?.id)
-    })
+    setSession(session)
 
-    return () => listener.subscription.unsubscribe()
-  }, [])
+    await loadProfile(session?.user?.id)
+
+    setLoading(false)
+  }
+
+  initialize()
+
+  const {
+    data: { subscription },
+  } = supabase.auth.onAuthStateChange(async (_event, session) => {
+    setSession(session)
+
+    await loadProfile(session?.user?.id)
+
+    setLoading(false)
+  })
+
+  return () => subscription.unsubscribe()
+}, [])
 
   async function signUp({ email, password, fullName, role }) {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { full_name: fullName, role },
+        data: {
+          full_name: fullName,
+          role,
+        },
       },
     })
+
     if (error) return { error }
 
-    // Create the matching profile row. If email confirmation is required,
-    // there may not be an active session yet, so we use the returned user id.
     const userId = data.user?.id
+
     if (userId) {
-      const { error: profileError } = await supabase.from('profiles').insert({
-        id: userId,
-        email,
-        full_name: fullName,
-        role,
-      })
+      const { error: profileError } = await supabase
+        .from('profiles')
+        .insert({
+          id: userId,
+          email,
+          full_name: fullName,
+          role,
+        })
+
       if (profileError) {
         console.error('Could not create profile:', profileError.message)
       }
@@ -74,17 +92,19 @@ export function AuthProvider({ children }) {
   }
 
   async function signIn({ email, password }) {
-    const { data, error } = await supabase.auth.signInWithPassword({ email, password })
-    return { data, error }
-  }
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password,
+  })
+
+  return { data, error }
+}
 
   async function signOut() {
     const { error } = await supabase.auth.signOut()
     return { error }
   }
 
-  // Sends a password reset email. Supabase redirects the user back to
-  // `redirectTo` with a recovery session attached, where they can set a new password.
   async function resetPassword(email) {
     const { error } = await supabase.auth.resetPasswordForEmail(email, {
       redirectTo: `${window.location.origin}/reset-password`,
@@ -92,9 +112,10 @@ export function AuthProvider({ children }) {
     return { error }
   }
 
-  // Called on the /reset-password page, once a recovery session is active.
   async function updatePassword(newPassword) {
-    const { error } = await supabase.auth.updateUser({ password: newPassword })
+    const { error } = await supabase.auth.updateUser({
+      password: newPassword,
+    })
     return { error }
   }
 
@@ -111,13 +132,19 @@ export function AuthProvider({ children }) {
     refreshProfile: () => loadProfile(session?.user?.id),
   }
 
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={value}>
+      {children}
+    </AuthContext.Provider>
+  )
 }
 
 export function useAuth() {
   const context = useContext(AuthContext)
+
   if (context === undefined) {
     throw new Error('useAuth must be used within an AuthProvider')
   }
+
   return context
 }

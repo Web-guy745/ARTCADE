@@ -32,7 +32,6 @@ export default function Signup() {
       return
     }
 
-    // Supabase email confirmation may be on; if there's no session yet, tell the user to check their inbox.
     if (data?.user && !data.session) {
       setNeedsConfirmation(true)
     } else {
@@ -44,19 +43,26 @@ export default function Signup() {
     return (
       <main className="max-w-md mx-auto px-5 py-24 text-center">
         <h1 className="text-2xl font-display font-bold mb-3">Check your email</h1>
-        <p className="text-charcoal/60">
+        <p className="text-gray-600">
           We sent a confirmation link to <strong>{email}</strong>. Confirm your
           address, then log in to reach your dashboard.
         </p>
-        <Link to="/login" className="btn-primary inline-block mt-8">Go to Log In</Link>
+        <Link to="/login" className="btn-primary inline-block mt-8">
+          Go to Log In
+        </Link>
       </main>
     )
   }
 
   return (
     <main className="max-w-md mx-auto px-5 py-16 md:py-24">
-      <h1 className="text-3xl font-display font-extrabold mb-2">Join ARTCADE</h1>
-      <p className="text-charcoal/60 mb-8">Create your account to start building your creative reputation.</p>
+      <h1 className="text-3xl font-display font-extrabold mb-2">
+        Join ARTCADE
+      </h1>
+
+      <p className="text-gray-600 mb-8">
+        Create your account to start building your creative reputation.
+      </p>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="flex gap-3">
@@ -66,18 +72,19 @@ export default function Signup() {
             className={`flex-1 py-3 rounded-xl font-display font-semibold text-sm border transition-colors ${
               role === 'artist'
                 ? 'bg-burnt text-white border-burnt'
-                : 'bg-white text-charcoal/70 border-charcoal/12'
+                : 'bg-white text-gray-700 border-gray-300'
             }`}
           >
             I'm an Artist
           </button>
+
           <button
             type="button"
             onClick={() => setRole('client')}
             className={`flex-1 py-3 rounded-xl font-display font-semibold text-sm border transition-colors ${
               role === 'client'
                 ? 'bg-burnt text-white border-burnt'
-                : 'bg-white text-charcoal/70 border-charcoal/12'
+                : 'bg-white text-gray-700 border-gray-300'
             }`}
           >
             I'm Hiring
@@ -85,7 +92,9 @@ export default function Signup() {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">Full name</label>
+          <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+            Full name
+          </label>
           <input
             type="text"
             required
@@ -97,7 +106,9 @@ export default function Signup() {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">Email</label>
+          <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+            Email
+          </label>
           <input
             type="email"
             required
@@ -109,7 +120,9 @@ export default function Signup() {
         </div>
 
         <div>
-          <label className="block text-sm font-semibold text-charcoal/70 mb-1.5">Password</label>
+          <label className="block text-sm font-semibold text-gray-700 mb-1.5">
+            Password
+          </label>
           <input
             type="password"
             required
@@ -123,14 +136,20 @@ export default function Signup() {
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
-        <button type="submit" disabled={submitting} className="btn-primary w-full">
+        <button
+          type="submit"
+          disabled={submitting}
+          className="btn-primary w-full"
+        >
           {submitting ? 'Creating account…' : 'Create Account'}
         </button>
       </form>
 
-      <p className="text-sm text-charcoal/60 mt-6 text-center">
+      <p className="text-sm text-gray-600 mt-6 text-center">
         Already have an account?{' '}
-        <Link to="/login" className="text-burnt font-semibold">Log in</Link>
+        <Link to="/login" className="text-burnt font-semibold">
+          Log in
+        </Link>
       </p>
     </main>
   )
